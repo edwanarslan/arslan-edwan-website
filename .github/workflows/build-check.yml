@@ -28,8 +28,16 @@ jobs:
         run: npm run typecheck
       - name: Build website
         run: npm run build
+      - name: Verify generated crawlable pages and fleet assets
+        run: npm run verify:prerender
       - name: Verify production output
         run: |
           test -s dist/index.html
           test -s dist/robots.txt
           test -s dist/sitemap.xml
+      - name: Test staging indexing protections
+        run: |
+          SITE_ENV=staging npm run build
+          SITE_ENV=staging npm run verify:prerender
+          grep -q 'noindex, nofollow' dist/index.html
+          grep -q '^Disallow: /' dist/robots.txt

@@ -35,9 +35,9 @@ export function Contact() {
             
             <div className="relative z-10 mb-12">
               <span className="text-gold text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Get in Touch</span>
-              <h2 className="font-serif text-4xl mb-6">Book Your Ride</h2>
+              <h2 className="font-serif text-4xl mb-6">Plan Your Ride</h2>
               <p className="text-white/60 font-light text-sm leading-relaxed">
-                Experience the height of luxury transportation. Request quotes, reservations, and special arrangements by phone or email.
+                Request your chauffeured transportation by email or phone. A submitted inquiry does not confirm a reservation.
               </p>
             </div>
             
@@ -149,10 +149,11 @@ export function Contact() {
               </div>
 
               <button type="submit" className="btn-gold w-full flex items-center justify-center gap-2 mt-4">
-                <span>Send Request via Email</span>
+                <span>Compose Inquiry Email</span>
                 <Send size={16} />
               </button>
-              
+              <p className="text-white/60 text-sm leading-relaxed">Your email app will open with your details. You must send the email to submit your inquiry; no reservation is confirmed automatically.</p>
+              <p className="text-sm"><a className="text-gold underline underline-offset-4" href="/book">Need more options? Open the full quote request form for flights, vehicle choice, child seats and accessibility.</a></p>
             </form>
           </div>
 
