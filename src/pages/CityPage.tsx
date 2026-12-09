@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useRoute } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Plane, MapPin, Sparkles, ArrowRight, PhoneCall } from 'lucide-react';
 import { Navbar } from '@/components/sections/Navbar';
 import { Footer } from '@/components/sections/Footer';
@@ -9,8 +9,8 @@ import NotFound from '@/pages/not-found';
 import heroImage from '@assets/generated_images/hero-suv.webp';
 
 export default function CityPage() {
-  const [, params] = useRoute('/limo-service/:slug');
-  const city = params ? getCityBySlug(params.slug) : undefined;
+  const [location] = useLocation();
+  const city = getCityBySlug(location.split('/').filter(Boolean).at(-1) ?? '');
 
   useEffect(() => {
     window.scrollTo(0, 0);
