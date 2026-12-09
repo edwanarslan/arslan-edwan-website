@@ -16,6 +16,8 @@ export default function CityPage() {
     window.scrollTo(0, 0);
     if (city) {
       document.title = `Limo & Car Service in ${city.name}, TX | Arslan Edwan Limousine`;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', `Request chauffeured airport transfers, black SUVs and group transportation in ${city.name}, Texas. Vehicle availability and prices require confirmation.`);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.arslanedwan.com/limo-service/${city.slug}`);
     }
     return () => {
       document.title = "Arslan Edwan Limousine";
