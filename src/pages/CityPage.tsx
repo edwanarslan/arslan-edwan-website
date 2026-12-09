@@ -53,14 +53,14 @@ export default function CityPage() {
             <p className="text-white/70 font-light max-w-2xl leading-relaxed mb-8">{city.intro}</p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a href={`${import.meta.env.BASE_URL}book`} className="btn-gold text-center">
-                Book Your Ride
+                Request a Quote
               </a>
               <a
-                href="/book"
+                href="tel:+17184967602"
                 className="btn-outline inline-flex items-center justify-center gap-2 group"
               >
                 <PhoneCall size={18} className="group-hover:text-gold transition-colors" />
-                Call Contact for a quote
+                Call for a Quote
               </a>
             </div>
           </div>
@@ -78,15 +78,14 @@ export default function CityPage() {
                 <ul className="text-white/60 text-sm font-light space-y-3">
                   <li className="flex justify-between gap-4 border-b border-white/10 pb-3">
                     <span>DFW International</span>
-                    <span className="text-gold/90 whitespace-nowrap">~{city.dfwMinutes} min</span>
+                    <span className="text-gold/90 whitespace-nowrap">Ask for route estimate</span>
                   </li>
                   <li className="flex justify-between gap-4 border-b border-white/10 pb-3">
                     <span>Dallas Love Field</span>
-                    <span className="text-gold/90 whitespace-nowrap">~{city.loveFieldMinutes} min</span>
+                    <span className="text-gold/90 whitespace-nowrap">Ask for route estimate</span>
                   </li>
                   <li className="pt-1 leading-relaxed">
-                    Flight tracking, meet-and-greet, and complimentary wait time on every airport
-                    pickup from {city.name}.
+                    Flight monitoring, meet-and-greet and waiting arrangements may be requested. Ask dispatch to confirm what is included in your quote.
                   </li>
                 </ul>
               </div>
@@ -134,15 +133,14 @@ export default function CityPage() {
               Your Chauffeur in {city.name} Awaits
             </h2>
             <p className="text-white/60 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
-              Choose from our fleet of luxury sedans, SUVs, and Sprinters — rates starting from
-              $119. Available 24/7 with transparent, written quotes before every trip.
+              Request a written quote for luxury sedans, SUVs, Sprinters and group transportation. Rates, scheduling and vehicle availability depend on the itinerary and must be confirmed before booking.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={`${import.meta.env.BASE_URL}#fleet`} className="btn-outline text-center">
                 View Our Fleet
               </a>
               <a href={`${import.meta.env.BASE_URL}book`} className="btn-gold text-center">
-                Book Now
+                Request a Quote
               </a>
             </div>
           </div>
