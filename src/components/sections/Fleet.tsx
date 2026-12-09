@@ -90,7 +90,7 @@ const vehicles = [
     passengers: 'Varies',
     luggage: 'Confirm',
     image: escaladeImg,
-    alt: 'Stretch limousine for special events',
+    alt: 'Illustrative black SUV placeholder for stretch limousine inquiry',
     description:
       'Ask about stretch limousine availability for weddings, proms and special occasions; vehicle details are provided with your written quote.',
   },
@@ -105,7 +105,7 @@ export function Fleet() {
           <h2 className="font-serif text-4xl md:text-5xl font-light">The Executive Fleet</h2>
           <p className="text-white/60 max-w-3xl mx-auto mt-6">
             Explore luxury SUVs, executive sedans, group transportation and premium specialty vehicles. Final vehicle availability,
-            passenger capacity and luggage space are confirmed with your written quote.
+            passenger capacity and luggage space are confirmed with your written quote. Images are illustrative and do not verify our ownership of any particular vehicle.
           </p>
           <div className="w-16 h-[1px] bg-gold mx-auto mt-8"></div>
         </div>
@@ -144,8 +144,8 @@ export function Fleet() {
                   </div>
                 </div>
 
-                <a href={`${import.meta.env.BASE_URL}book`} className="btn-outline text-sm py-2 px-6">
-                  Book This Vehicle
+                <a href={`${import.meta.env.BASE_URL}book?vehicle=${encodeURIComponent(vehicle.name)}`} className="btn-outline text-sm py-2 px-6">
+                  Request a Quote
                 </a>
               </div>
             </div>
