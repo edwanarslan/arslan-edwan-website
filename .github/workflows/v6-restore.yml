@@ -1,0 +1,93 @@
+name: Restore original V6 source to working branch
+on:
+  push:
+    branches:
+      - work/v6-source-recovery-and-deployment
+    paths:
+      - .github/workflows/v6-restore.yml
+permissions:
+  contents: write
+jobs:
+  restore-v6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate archive and restore only missing source folders
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import stat, sys, shutil
+          zip_path = Path('arslan-edwan-CUSTOM-REQUEST-WEBSITE-v6.zip')
+          allowed_roots = {'src','public','attached_assets'}
+          expected = {'src/main.tsx','src/App.tsx','src/pages/Book.tsx','public/robots.txt','public/sitemap.xml','attached_assets/generated_images/arslan-edwan-fleet-showcase.webp'}
+          if not zip_path.is_file():
+              sys.exit('Cannot locate original V6 archive')
+          with ZipFile(zip_path) as z:
+              entries = [m for m in z.infolist() if not m.is_dir()]
+              names = {m.filename for m in entries}
+              if not expected.issubset(names):
+                  sys.exit('V6 archive is incomplete; missing '+str(sorted(expected-names)))
+              unsafe = []
+              for m in entries:
+                  name = m.filename
+                  p = PurePosixPath(name)
+                  mode = (m.external_attr >> 16)
+                  if name.startswith('/') or '\\' in name or '..' in p.parts or stat.S_ISLNK(mode):
+                      unsafe.append(name)
+                  if any(segment in ('node_modules','.git','.env','.next','dist') for segment in p.parts):
+                      unsafe.append(name)
+                  if p.parts[0] in allowed_roots and m.file_size > 20_000_000:
+                      unsafe.append(name + ': exceeds 20MB')
+              if unsafe:
+                  sys.exit('Unsafe/oversized archive entries: '+repr(unsafe[:10]))
+              placeholder = Path('src')
+              if placeholder.is_file():
+                  if placeholder.read_bytes() not in (b'', b'\n'):
+                      sys.exit('Existing src file is not the known 1-byte placeholder; refusing replacement')
+                  placeholder.unlink()
+              restored=[]
+              for m in entries:
+                  p=PurePosixPath(m.filename)
+                  if p.parts[0] not in allowed_roots:
+                      continue  # preserve current README, configs, ZIP, and all preview HTML files
+                  destination=Path(*p.parts)
+                  if destination.exists():
+                      if destination.read_bytes() != z.read(m):
+                          sys.exit('Refusing to overwrite modified file: '+str(destination))
+                      continue
+                  destination.parent.mkdir(parents=True,exist_ok=True)
+                  destination.write_bytes(z.read(m))
+                  restored.append(str(destination))
+              counts={root:sum(p.startswith(root+'/') for p in restored) for root in sorted(allowed_roots)}
+              print('RESTORED_FILES:',len(restored), 'COUNTS:',counts)
+              assert Path('src/main.tsx').is_file()
+              assert Path('public/sitemap.xml').is_file()
+              assert Path('attached_assets/generated_images/arslan-edwan-fleet-showcase.webp').is_file()
+              if len(restored) != 100:
+                  print('NOTE: archive contains',len(entries),'files; number newly restored is',len(restored))
+          PY
+      - name: Commit source restoration to working branch only
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- src public attached_assets
+          if git diff --staged --quiet; then
+            echo "Source files already restored; no commit needed."
+          else
+            git commit -m "Restore original V6 React source and fleet branding assets"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build

@@ -1,0 +1,45 @@
+name: Inspect Version 6 source archive
+on:
+  push:
+    branches:
+      - work/v6-source-recovery-and-deployment
+    paths:
+      - .github/workflows/v6-source-inspection.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory original V6 archive without modifying files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, BadZipFile
+          from collections import Counter
+          import hashlib, sys
+          p = Path('arslan-edwan-CUSTOM-REQUEST-WEBSITE-v6.zip')
+          if not p.is_file():
+              sys.exit('V6 archive is missing')
+          print('ZIP_BYTES:', p.stat().st_size)
+          print('ZIP_SHA256:', hashlib.sha256(p.read_bytes()).hexdigest())
+          try:
+              with ZipFile(p) as z:
+                  names = [x.filename for x in z.infolist() if not x.is_dir()]
+                  print('FILES:', len(names))
+                  print('TOP_LEVEL:', dict(Counter(x.split('/')[0] for x in names)))
+                  print('SRC_MAIN_CANDIDATES:', [x for x in names if x.endswith('src/main.tsx')])
+                  print('PACKAGE_CANDIDATES:', [x for x in names if x.endswith('package.json')][:20])
+                  print('PUBLIC_COUNT:', len([x for x in names if '/public/' in '/'+x]))
+                  print('ASSET_COUNT:', len([x for x in names if '/attached_assets/' in '/'+x]))
+                  print('INVENTORY_FIRST_160:')
+                  for n in names[:160]:
+                      print(n)
+                  invalid = [x for x in names if x.startswith('/') or '..' in Path(x).parts or '\\' in x]
+                  if invalid: sys.exit('Unsafe ZIP entries: '+str(invalid[:5]))
+          except BadZipFile:
+              sys.exit('Archive is not a valid ZIP file')
+          PY
