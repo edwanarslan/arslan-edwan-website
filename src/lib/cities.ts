@@ -109,7 +109,6 @@ export const CITIES: CityInfo[] = [
     highlights: ['Downtown Prosper', 'Frontier Park', 'Gates of Prosper', 'Minutes from PGA Frisco & The Star'],
     occasions: ['Airport transfers to DFW & Love Field', 'Golf outings at PGA Frisco', 'Executive travel to Legacy West', 'Weddings & galas'],
   },
-,
   {
   "slug": "dallas",
   "name": "Dallas",
