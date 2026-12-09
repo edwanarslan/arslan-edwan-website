@@ -57,7 +57,7 @@ export function Footer() {
               <li><a href={`${p}#faq`} className="hover:text-gold transition-colors">FAQ</a></li>
               <li><a href={`${p}#rates-policies`} className="hover:text-gold transition-colors">Rates &amp; Policies</a></li>
               <li><Link href="/blog" className="hover:text-gold transition-colors">Blog</Link></li>
-              <li><a href={`${p}#contact`} className="hover:text-gold transition-colors">Book Now</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}book`} className="hover:text-gold transition-colors">Request a Quote</a></li>
             </ul>
           </div>
 
