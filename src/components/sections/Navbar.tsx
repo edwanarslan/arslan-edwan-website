@@ -62,14 +62,14 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <a href={`${import.meta.env.BASE_URL}book`} className="btn-gold inline-block text-sm px-6 py-2">
-            Book Now
+            Request a Quote
           </a>
           <a
-            href="/book"
+            href="tel:+17184967602"
             className="btn-outline inline-flex items-center gap-2 text-sm px-6 py-2 whitespace-nowrap group"
           >
             <PhoneCall size={16} className="group-hover:text-gold transition-colors" />
-            Call Contact for a quote
+            Call for a Quote
           </a>
         </div>
 
@@ -104,11 +104,11 @@ export function Navbar() {
               className="btn-gold mt-4"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Book Now
+              Request a Quote
             </a>
             <div className="mt-8 flex flex-col items-center gap-2">
-              <span className="text-sm text-white/60">Call us 24/7</span>
-              <a href="/book" className="text-xl text-gold font-serif">
+              <span className="text-sm text-white/60">Questions? Call us</span>
+              <a href="tel:+17184967602" className="text-xl text-gold font-serif">
                 Contact for a quote
               </a>
             </div>
