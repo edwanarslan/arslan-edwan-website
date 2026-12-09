@@ -7,6 +7,7 @@ import CityPage from '@/pages/CityPage';
 import Book from '@/pages/Book';
 import Blog from '@/pages/Blog';
 import Article from '@/pages/Article';
+import ServicePage from '@/pages/ServicePage';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { SplashScreen } from '@/components/SplashScreen';
 
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/book" component={Book} />
       <Route path="/blog" component={Blog} />
+      <Route path="/services/:slug" component={ServicePage} />
       <Route path="/blog/:slug" component={Article} />
       <Route path="/limo-service/:slug" component={CityPage} />
       <Route component={NotFound} />
