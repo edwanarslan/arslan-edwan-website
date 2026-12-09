@@ -2,8 +2,8 @@ export interface CityInfo {
   slug: string;
   name: string;
   county: string;
-  dfwMinutes: number;
-  loveFieldMinutes: number;
+  dfwMinutes?: number;
+  loveFieldMinutes?: number;
   intro: string;
   highlights: string[];
   occasions: string[];
@@ -109,6 +109,187 @@ export const CITIES: CityInfo[] = [
     highlights: ['Downtown Prosper', 'Frontier Park', 'Gates of Prosper', 'Minutes from PGA Frisco & The Star'],
     occasions: ['Airport transfers to DFW & Love Field', 'Golf outings at PGA Frisco', 'Executive travel to Legacy West', 'Weddings & galas'],
   },
+,
+  {
+  "slug": "dallas",
+  "name": "Dallas",
+  "county": "Dallas County",
+  "intro": "For downtown meetings, airport arrivals, and evenings at the Arts District, request chauffeured transportation with pickup and vehicle details tailored to your Dallas itinerary.",
+  "highlights": [
+    "Dallas Arts District",
+    "Downtown Dallas",
+    "American Airlines Center",
+    "Uptown Dallas"
+  ],
+  "occasions": [
+    "DFW or Love Field airport transfers",
+    "Corporate meeting transportation",
+    "Concert and sporting event rides",
+    "Wedding and special occasion charters"
+  ]
+},
+  {
+  "slug": "fort-worth",
+  "name": "Fort Worth",
+  "county": "Tarrant County",
+  "intro": "Travel planning in Fort Worth often spans Downtown, the Stockyards and the Cultural District. Request an itinerary-based quote for an executive sedan, SUV, Sprinter or group vehicle.",
+  "highlights": [
+    "Sundance Square",
+    "Fort Worth Stockyards",
+    "Dickies Arena",
+    "Cultural District"
+  ],
+  "occasions": [
+    "DFW airport transfers",
+    "Stockyards events",
+    "Dickies Arena pickups",
+    "Corporate and wedding transportation"
+  ]
+},
+  {
+  "slug": "plano",
+  "name": "Plano",
+  "county": "Collin County",
+  "intro": "Plano business districts and residential neighborhoods have varied pickup needs. Share flight information, meeting addresses and baggage counts to plan your chauffeured service.",
+  "highlights": [
+    "Legacy West",
+    "The Shops at Legacy",
+    "Downtown Plano",
+    "Oak Point Park"
+  ],
+  "occasions": [
+    "Corporate transportation",
+    "Early airport departures",
+    "Hourly executive service",
+    "Family and group outings"
+  ]
+},
+  {
+  "slug": "frisco",
+  "name": "Frisco",
+  "county": "Collin County",
+  "intro": "For events around The Star, PGA Frisco and other Frisco destinations, plan vehicle size, pickup timing and post-event meeting points in advance.",
+  "highlights": [
+    "The Star",
+    "PGA Frisco",
+    "Toyota Stadium",
+    "Frisco Square"
+  ],
+  "occasions": [
+    "Airport transfers",
+    "Sporting event transport",
+    "Business meetings and conferences",
+    "Sprinter and group travel"
+  ]
+},
+  {
+  "slug": "irving",
+  "name": "Irving",
+  "county": "Dallas County",
+  "intro": "Irving and Las Colinas offer connections to offices, hotels and DFW Airport. Confirm the precise hotel, office or airport terminal for a practical quote.",
+  "highlights": [
+    "Las Colinas",
+    "Toyota Music Factory",
+    "Irving Convention Center",
+    "DFW Airport corridor"
+  ],
+  "occasions": [
+    "Corporate shuttle requests",
+    "Airport pickup and drop-off",
+    "Conference transportation",
+    "Evening event charters"
+  ]
+},
+  {
+  "slug": "arlington",
+  "name": "Arlington",
+  "county": "Tarrant County",
+  "intro": "Arlington event transportation requires attention to traffic controls and designated meeting zones. Share event details and your planned return schedule when requesting a vehicle.",
+  "highlights": [
+    "AT&T Stadium",
+    "Globe Life Field",
+    "Texas Live!",
+    "Entertainment District"
+  ],
+  "occasions": [
+    "Sports and concert trips",
+    "Event pickup planning",
+    "Airport transfers",
+    "Group transportation requests"
+  ]
+},
+  {
+  "slug": "grapevine",
+  "name": "Grapevine",
+  "county": "Tarrant County",
+  "intro": "Whether you are arranging an airport transfer or a group visit to historic Grapevine, clear pickup details and luggage requirements help match the requested vehicle.",
+  "highlights": [
+    "Historic Main Street",
+    "Grapevine Mills",
+    "Grapevine Lake",
+    "DFW Airport nearby"
+  ],
+  "occasions": [
+    "DFW airport transfers",
+    "Hotel transportation",
+    "Group outings",
+    "Special occasion charters"
+  ]
+},
+  {
+  "slug": "southlake",
+  "name": "Southlake",
+  "county": "Tarrant County",
+  "intro": "For Southlake airport departures, family events and corporate appointments, request a written itinerary-based quotation and confirm the vehicle configuration in advance.",
+  "highlights": [
+    "Southlake Town Square",
+    "Southlake Boulevard",
+    "Grapevine Lake nearby",
+    "DFW Airport corridor"
+  ],
+  "occasions": [
+    "Family airport trips",
+    "Executive black SUV requests",
+    "Weddings and celebrations",
+    "Hourly chauffeur inquiries"
+  ]
+},
+  {
+  "slug": "mckinney",
+  "name": "McKinney",
+  "county": "Collin County",
+  "intro": "McKinney pickups may include residential neighborhoods, office visits and Historic Downtown. Allow for the full route to the airport or Dallas destinations when arranging transportation.",
+  "highlights": [
+    "Historic Downtown McKinney",
+    "Collin County Courthouse Square",
+    "Adriatica Village",
+    "Towne Lake"
+  ],
+  "occasions": [
+    "DFW and Love Field transfers",
+    "Corporate transportation",
+    "Special events",
+    "Luxury sedan and SUV inquiries"
+  ]
+},
+  {
+  "slug": "richardson",
+  "name": "Richardson",
+  "county": "Dallas County",
+  "intro": "Richardson's offices, neighborhoods and CityLine area are common starting points for meetings, airports and events. Provide accurate locations and your schedule for a tailored quote.",
+  "highlights": [
+    "CityLine",
+    "Telecom Corridor",
+    "UT Dallas area",
+    "Breckinridge Park"
+  ],
+  "occasions": [
+    "Executive transfers",
+    "Business meeting transportation",
+    "Airport departures",
+    "Group transport inquiries"
+  ]
+}
 ];
 
 export function getCityBySlug(slug: string): CityInfo | undefined {
